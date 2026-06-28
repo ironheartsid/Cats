@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Piyuu ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#ffd6e8,#fff0f6,#ffe4f2);display:flex;justify-content:center;align-items:center;height:100vh;overflow:hidden;cursor:grab}
+#wrap{max-width:520px;padding:20px;text-align:center;z-index:2}
+button{font-size:2rem;padding:18px 36px;border:none;border-radius:20px;background:#ff4f8b;color:#fff;cursor:pointer}
+#tease{margin-top:18px;font-weight:bold}
+#card{display:none;background:#fff;padding:20px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+img{width:100%;max-width:400px;border-radius:18px}
+h1{color:#ff4f8b}
+.heart,.spark{position:fixed;pointer-events:none;animation:float 8s linear infinite}
+.heart{font-size:22px}
+.spark{font-size:10px}
+@keyframes float{from{transform:translateY(110vh)}to{transform:translateY(-20vh)}}
+.confetti{position:fixed;width:8px;height:12px;animation:fall 3s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+</style>
+</head>
+<body>
+<div id="wrap">
+<div id="start">
+<button id="btn">📦 DO NOT CLICK</button>
+<div id="tease">I mean it... don't click!</div>
+</div>
+<div id="card">
+<img id="cat" src="">
+<h1>For Piyuu ❤️</h1>
+<p>You are paws-itively adorable! 🐱💕</p>
+<p>A new kitty appears every 5 seconds just for you.</p>
+<audio id="music" loop autoplay>
+<source src="https://cdn.pixabay.com/audio/2022/03/15/audio_c8d3d77f6a.mp3" type="audio/mpeg">
+</audio>
+</div>
+</div>
+<script>
+const msgs=["Hey! Don't click 😤","Still clicking? 😂","You're really curious, Piyuu ❤️","Okay... Surprise!"];
+const cats=[];
+for(let i=1;i<=40;i++)cats.push("https://cataas.com/cat?width=700&height=500&random="+i);
+let click=0,idx=0;
+function makeHearts(){
+for(let i=0;i<30;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML=Math.random()>.5?"💖":"💕";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(5+Math.random()*5)+"s";
+h.style.animationDelay=Math.random()*5+"s";
+document.body.appendChild(h);
+}
+for(let i=0;i<60;i++){
+let s=document.createElement("div");
+s.className="spark";
+s.innerHTML="✨";
+s.style.left=Math.random()*100+"vw";
+s.style.animationDuration=(4+Math.random()*4)+"s";
+s.style.animationDelay=Math.random()*5+"s";
+document.body.appendChild(s);
+}
+}
+function confetti(){
+const colors=["#ff4f8b","#ffcc00","#8ec5ff","#98fb98","#ffffff"];
+for(let i=0;i<180;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"vw";
+c.style.top="-20px";
+c.style.background=colors[Math.floor(Math.random()*colors.length)];
+c.style.transform="rotate("+Math.random()*360+"deg)";
+c.style.animationDuration=(2+Math.random()*2)+"s";
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),4000);
+}
+}
+makeHearts();
+btn.onclick=()=>{
+click++;
+if(click<msgs.length){tease.textContent=msgs[click-1];}
+else{
+start.style.display="none";
+card.style.display="block";
+cat.src=cats[0];
+music.play().catch(()=>{});
+confetti();
+setInterval(()=>{
+idx=(idx+1)%cats.length;
+cat.src=cats[idx]+"&t="+Date.now();
+},5000);
+}
+}
+</script>
+</body>
+</html>
